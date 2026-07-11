@@ -8,6 +8,11 @@ interface BoardState {
   columns: Column[];
   presence: PresenceUser[];
   isLoading: boolean;
+  filters: {
+    assigneeId: string | null;
+    priority: string | null;
+    searchQuery: string;
+  };
 
   fetchBoards: (workspaceId: string) => Promise<void>;
   fetchBoard: (boardId: string) => Promise<void>;
@@ -27,6 +32,8 @@ interface BoardState {
   setPresence: (users: PresenceUser[]) => void;
 
   setCurrentBoard: (board: Board | null) => void;
+  setFilter: (key: keyof BoardState['filters'], value: string | null) => void;
+  clearFilters: () => void;
 }
 
 export const useBoardStore = create<BoardState>((set, get) => ({
@@ -35,6 +42,11 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   columns: [],
   presence: [],
   isLoading: false,
+  filters: {
+    assigneeId: null,
+    priority: null,
+    searchQuery: '',
+  },
 
   fetchBoards: async (workspaceId) => {
     set({ isLoading: true });
@@ -152,4 +164,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
 
   setPresence: (users) => set({ presence: users }),
   setCurrentBoard: (board) => set({ currentBoard: board }),
+  setFilter: (key, value) =>
+    set((state) => ({ filters: { ...state.filters, [key]: value } })),
+  clearFilters: () =>
+    set({ filters: { assigneeId: null, priority: null, searchQuery: '' } }),
 }));

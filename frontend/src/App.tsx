@@ -8,6 +8,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Workspaces from './pages/Workspaces';
 import WorkspaceDetail from './pages/WorkspaceDetail';
+import DashboardPage from './pages/DashboardPage';
 import Board from './pages/Board';
 
 export default function App() {
@@ -37,7 +38,7 @@ export default function App() {
         >
           <Route path="/workspaces" element={<Workspaces />} />
           <Route path="/workspaces/new" element={<Workspaces />} />
-          <Route path="/workspaces/:id" element={<WorkspaceDetail />} />
+          <Route path="/workspaces/:id" element={<DashboardPage />} />
           <Route path="/workspaces/:id/boards" element={<WorkspaceDetail />} />
           <Route path="/boards/:id" element={<Board />} />
         </Route>

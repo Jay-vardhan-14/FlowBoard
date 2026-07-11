@@ -23,7 +23,7 @@ describe('authStore', () => {
 
   it('should clear user on logout', () => {
     useAuthStore.setState({ 
-      user: { id: '1', email: 'test@test.com', fullName: 'Test', isActive: true, createdAt: '', updatedAt: '' }, 
+      user: { id: '1', email: 'test@test.com', fullName: 'Test', createdAt: '', authProvider: 'local', avatarUrl: null }, 
       isAuthenticated: true
     });
     

@@ -22,8 +22,19 @@ interface KanbanBoardProps {
 }
 
 export default function KanbanBoard({ onTaskClick, onAddTask }: KanbanBoardProps) {
-  const { columns, moveTask } = useBoardStore();
+  const { columns, filters, moveTask } = useBoardStore();
   const [activeTask, setActiveTask] = useState<Task | null>(null);
+
+  // Filter tasks for display
+  const displayColumns = columns.map(col => ({
+    ...col,
+    tasks: (col.tasks || []).filter(task => {
+      if (filters.assigneeId && task.assigneeId !== filters.assigneeId) return false;
+      if (filters.priority && task.priority !== filters.priority) return false;
+      if (filters.searchQuery && !task.title.toLowerCase().includes(filters.searchQuery.toLowerCase())) return false;
+      return true;
+    })
+  }));
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -174,7 +185,7 @@ export default function KanbanBoard({ onTaskClick, onAddTask }: KanbanBoardProps
       onDragEnd={handleDragEnd}
     >
       <div className="flex gap-4 h-full overflow-x-auto p-4">
-        {columns.map((col) => (
+        {displayColumns.map((col) => (
           <KanbanColumn
             key={col.id}
             column={col}

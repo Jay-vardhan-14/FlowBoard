@@ -34,8 +34,8 @@ describe('boardStore', () => {
     useBoardStore.getState().onTaskCreated(mockTask as any);
     
     const state = useBoardStore.getState();
-    expect(state.columns[0].tasks).toHaveLength(1);
-    expect(state.columns[0].tasks[0]).toEqual(mockTask);
+    expect(state.columns[0]?.tasks).toHaveLength(1);
+    expect(state.columns[0]?.tasks?.[0]).toEqual(mockTask);
   });
 
   it('should handle onTaskUpdated', () => {
@@ -45,7 +45,7 @@ describe('boardStore', () => {
     useBoardStore.getState().onTaskUpdated({ ...mockTask, title: 'Updated' } as any);
     
     const state = useBoardStore.getState();
-    expect(state.columns[0].tasks[0].title).toBe('Updated');
+    expect(state.columns[0]?.tasks?.[0]?.title).toBe('Updated');
   });
 
   it('should handle onTaskDeleted', () => {
@@ -55,6 +55,6 @@ describe('boardStore', () => {
     useBoardStore.getState().onTaskDeleted({ taskId: 't1', columnId: 'c1' });
     
     const state = useBoardStore.getState();
-    expect(state.columns[0].tasks).toHaveLength(0);
+    expect(state.columns[0]?.tasks).toHaveLength(0);
   });
 });

@@ -29,6 +29,8 @@ const io = new SocketIOServer(httpServer, {
 // Initialize WebSocket handlers (auth, rooms, presence)
 initializeWebSocket(io);
 
+import { globalRateLimiter } from './middleware/rateLimiter';
+
 // --- Middleware ---
 app.use(helmet());
 app.use(
@@ -39,11 +41,15 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 app.use(passport.initialize());
+app.use(globalRateLimiter);
+
+import analyticsRoutes from './routes/analytics.routes';
 
 // --- Routes ---
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/workspaces', workspaceRoutes);
+app.use('/api/v1/workspaces', analyticsRoutes);
 app.use('/api/v1', boardRoutes);
 app.use('/api/v1', taskRoutes);
 

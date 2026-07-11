@@ -5,6 +5,7 @@ import { useSocket } from '../hooks/useSocket';
 import KanbanBoard from '../components/board/KanbanBoard';
 import TaskDetail from '../components/board/TaskDetail';
 import CreateTaskModal from '../components/board/CreateTaskModal';
+import BoardFilters from '../components/board/BoardFilters';
 import type { Task } from '../types';
 import { ArrowLeft, Loader2, Users } from 'lucide-react';
 
@@ -23,6 +24,16 @@ export default function Board() {
       fetchBoard(id);
     }
   }, [id, fetchBoard]);
+
+  useEffect(() => {
+    const handleNewTask = () => {
+      if (currentBoard?.columns && currentBoard.columns.length > 0) {
+        setCreateColumnId(currentBoard.columns[0].id);
+      }
+    };
+    window.addEventListener('open-new-task', handleNewTask);
+    return () => window.removeEventListener('open-new-task', handleNewTask);
+  }, [currentBoard]);
 
   if (isLoading || !currentBoard) {
     return (
@@ -86,11 +97,14 @@ export default function Board() {
       </div>
 
       {/* Kanban Board */}
-      <div className="flex-1 overflow-hidden">
-        <KanbanBoard
-          onTaskClick={(task) => setSelectedTask(task)}
-          onAddTask={(columnId) => setCreateColumnId(columnId)}
-        />
+      <div className="flex-1 flex flex-col overflow-hidden pt-4 px-4">
+        <BoardFilters />
+        <div className="flex-1 overflow-hidden -mx-4">
+          <KanbanBoard
+            onTaskClick={(task) => setSelectedTask(task)}
+            onAddTask={(columnId) => setCreateColumnId(columnId)}
+          />
+        </div>
       </div>
 
       {/* Task Detail Panel */}

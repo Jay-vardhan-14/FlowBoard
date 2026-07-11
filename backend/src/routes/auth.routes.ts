@@ -6,6 +6,7 @@ import { authenticate } from '../middleware/auth';
 import { registerSchema, loginSchema, refreshSchema, updateProfileSchema } from '../schemas/auth.schema';
 import * as authService from '../services/auth.service';
 import { config } from '../config';
+import { authRateLimiter } from '../middleware/rateLimiter';
 
 const router = Router();
 
@@ -38,6 +39,7 @@ if (config.GOOGLE_CLIENT_ID && config.GOOGLE_CLIENT_SECRET) {
 // POST /register
 router.post(
   '/register',
+  authRateLimiter,
   validate({ body: registerSchema }),
   async (req: Request, res: Response): Promise<void> => {
     const result = await authService.register(req.body);
@@ -48,6 +50,7 @@ router.post(
 // POST /login
 router.post(
   '/login',
+  authRateLimiter,
   validate({ body: loginSchema }),
   async (req: Request, res: Response): Promise<void> => {
     const result = await authService.login(req.body);
@@ -58,6 +61,7 @@ router.post(
 // POST /refresh
 router.post(
   '/refresh',
+  authRateLimiter,
   validate({ body: refreshSchema }),
   async (req: Request, res: Response): Promise<void> => {
     const tokens = await authService.refreshToken(req.body.refreshToken);
