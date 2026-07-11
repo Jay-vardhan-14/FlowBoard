@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-text-primary font-sans;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    @apply bg-accent/25 text-text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-hover;
+  }
+
+  input, textarea, select {
+    @apply bg-bg-surface border border-border text-text-primary rounded px-3 py-2 text-sm
+      outline-none transition-colors duration-150
+      placeholder:text-text-tertiary
+      focus:border-border-focus;
+  }
+
+  button {
+    @apply cursor-pointer select-none;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded text-sm font-medium
+      transition-colors duration-150 outline-none
+      disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-hover active:bg-blue-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-surface border border-border text-text-primary
+      hover:bg-bg-surface-hover active:bg-bg-surface-active;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-text-secondary hover:text-text-primary hover:bg-bg-surface-hover;
+  }
+
+  .btn-destructive {
+    @apply btn bg-destructive-muted text-destructive hover:bg-destructive/20;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded text-2xs font-medium;
+  }
+
+  .card {
+    @apply bg-bg-surface border border-border rounded p-4;
+  }
+
+  .input-label {
+    @apply block text-sm font-medium text-text-secondary mb-1.5;
+  }
+
+  .divider {
+    @apply border-t border-border;
+  }
+}
