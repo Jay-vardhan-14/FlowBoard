@@ -11,6 +11,7 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+*.db
 coverage/
 .nyc_output/
 graphify-out/
