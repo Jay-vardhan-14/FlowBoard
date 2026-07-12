@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useBoardStore } from '../stores/boardStore';
+import { useWorkspaceStore } from '../stores/workspaceStore';
 import { useSocket } from '../hooks/useSocket';
 import KanbanBoard from '../components/board/KanbanBoard';
 import TaskDetail from '../components/board/TaskDetail';
@@ -13,6 +14,7 @@ export default function Board() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { currentBoard, fetchBoard, presence, isLoading } = useBoardStore();
+  const { fetchMembers } = useWorkspaceStore();
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [createColumnId, setCreateColumnId] = useState<string | null>(null);
 
@@ -24,6 +26,12 @@ export default function Board() {
       fetchBoard(id);
     }
   }, [id, fetchBoard]);
+
+  useEffect(() => {
+    if (currentBoard?.workspaceId) {
+      fetchMembers(currentBoard.workspaceId);
+    }
+  }, [currentBoard?.workspaceId, fetchMembers]);
 
   useEffect(() => {
     const handleNewTask = () => {
