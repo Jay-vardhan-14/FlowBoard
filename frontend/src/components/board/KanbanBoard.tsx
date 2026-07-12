@@ -32,6 +32,30 @@ export default function KanbanBoard({ onTaskClick, onAddTask }: KanbanBoardProps
       if (filters.assigneeId && task.assigneeId !== filters.assigneeId) return false;
       if (filters.priority && task.priority !== filters.priority) return false;
       if (filters.searchQuery && !task.title.toLowerCase().includes(filters.searchQuery.toLowerCase())) return false;
+      // Label filter (FR-24)
+      if (filters.labelId && !(task.labels || []).some((tl) => tl.label.id === filters.labelId)) return false;
+      // Due date filter (FR-24)
+      if (filters.dueDateRange) {
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const endOfToday = new Date(startOfToday.getTime() + 86400000);
+        const endOfWeek = new Date(startOfToday.getTime() + 7 * 86400000);
+        const due = task.dueDate ? new Date(task.dueDate) : null;
+        switch (filters.dueDateRange) {
+          case 'overdue':
+            if (!due || due >= startOfToday) return false;
+            break;
+          case 'today':
+            if (!due || due < startOfToday || due >= endOfToday) return false;
+            break;
+          case 'this_week':
+            if (!due || due < startOfToday || due >= endOfWeek) return false;
+            break;
+          case 'no_date':
+            if (due) return false;
+            break;
+        }
+      }
       return true;
     })
   }));

@@ -12,6 +12,8 @@ interface BoardState {
     assigneeId: string | null;
     priority: string | null;
     searchQuery: string;
+    labelId: string | null;
+    dueDateRange: string | null;
   };
 
   fetchBoards: (workspaceId: string) => Promise<void>;
@@ -46,6 +48,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     assigneeId: null,
     priority: null,
     searchQuery: '',
+    labelId: null,
+    dueDateRange: null,
   },
 
   fetchBoards: async (workspaceId) => {
@@ -167,5 +171,5 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   setFilter: (key, value) =>
     set((state) => ({ filters: { ...state.filters, [key]: value } })),
   clearFilters: () =>
-    set({ filters: { assigneeId: null, priority: null, searchQuery: '' } }),
+    set({ filters: { assigneeId: null, priority: null, searchQuery: '', labelId: null, dueDateRange: null } }),
 }));
