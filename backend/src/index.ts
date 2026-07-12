@@ -57,9 +57,11 @@ app.use('/api/v1', taskRoutes);
 app.use(errorHandler);
 
 // --- Start ---
-httpServer.listen(config.PORT, () => {
-  console.log(`🚀 FlowBoard backend running on port ${config.PORT}`);
-  console.log(`   Environment: ${config.NODE_ENV}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  httpServer.listen(config.PORT, () => {
+    console.log(`🚀 FlowBoard backend running on port ${config.PORT}`);
+    console.log(`   Environment: ${config.NODE_ENV}`);
+  });
+}
 
 export default app;

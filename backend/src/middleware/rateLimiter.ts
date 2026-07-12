@@ -5,6 +5,7 @@ import { redis } from '../lib/redis';
 export const globalRateLimiter = rateLimit({
   store: new RedisStore({
     sendCommand: (...args: string[]) => redis.call(args[0], ...args.slice(1)) as any,
+    prefix: 'global_rl:',
   }),
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 1000, // Limit each IP to 1000 requests per `window` (here, per 15 minutes)
@@ -21,6 +22,7 @@ export const globalRateLimiter = rateLimit({
 export const authRateLimiter = rateLimit({
   store: new RedisStore({
     sendCommand: (...args: string[]) => redis.call(args[0], ...args.slice(1)) as any,
+    prefix: 'auth_rl:',
   }),
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 20, // Limit each IP to 20 requests per `window`

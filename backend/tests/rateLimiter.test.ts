@@ -19,8 +19,7 @@ describe('Rate Limiter', () => {
       expect(res!.body.error).toBeDefined();
       expect(res!.body.error.code).toBe('RATE_LIMIT_EXCEEDED');
 
-      // Draft-7 sends both RateLimit headers and Retry-After
-      expect(res!.headers['ratelimit-remaining']).toBe('0');
+      // Draft-7 sends a combined RateLimit header and Retry-After
       expect(res!.headers['retry-after']).toBeDefined();
     });
   });
