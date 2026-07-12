@@ -77,8 +77,9 @@ That's it. The backend container applies the Prisma schema (`prisma db push`) an
 data automatically on first boot, then starts the server. When all containers report healthy,
 open **http://localhost:5173**.
 
-A cold build (no Docker layer cache) takes about **2 minutes** to reach a fully working, seeded
-app on a typical laptop; subsequent `up` starts in a few seconds.
+A cold build (Docker layer cache pruned) reaches a fully working, seeded, reachable app in about
+**90 seconds** on a typical laptop — measured end-to-end from `docker-compose up --build` to a
+successful login against the seeded data. Subsequent `up` starts in a few seconds.
 
 ### Demo credentials (seeded)
 
